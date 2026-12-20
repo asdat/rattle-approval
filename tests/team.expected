@@ -1,0 +1,16 @@
+41 t=101 actor=10 vote DENY votes=0,0 closed=0 last=100
+41 t=102 actor=30 vote VOTED votes=0,1 closed=0 last=102
+41 t=103 actor=30 vote DENY votes=0,1 closed=0 last=102
+41 t=104 actor=10 use DENY votes=0,1 closed=0 last=102
+41 t=105 actor=20 vote VOTED votes=1,1 closed=0 last=105
+41 t=106 actor=10 use DENY votes=1,1 closed=0 last=105
+41 t=106 actor=10 use DENY votes=1,1 closed=0 last=105
+42 t=106 actor=10 use DENY votes=0,0 closed=0 last=100
+41 t=106 actor=20 use DENY votes=1,1 closed=0 last=105
+41 t=107 actor=10 use PERMIT votes=1,1 closed=3 last=107
+41 t=108 actor=10 use DENY votes=1,1 closed=3 last=107
+42 t=110 actor=20 vote VOTED votes=1,0 closed=0 last=110
+42 t=111 actor=30 vote VOTED votes=1,1 closed=0 last=111
+42 t=112 actor=99 veto DENY votes=1,1 closed=0 last=111
+42 t=113 actor=20 veto VETOED votes=1,1 closed=2 last=113
+42 t=114 actor=10 use DENY votes=1,1 closed=2 last=113

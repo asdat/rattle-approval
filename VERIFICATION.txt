@@ -1,0 +1,48 @@
+248832 five-event histories matched the event log
+source_contracts UNSAT
+missing_return_or_overflow UNSAT
+history_base UNSAT
+admission UNSAT
+exact_vote_a UNSAT
+exact_vote_b UNSAT
+exact_veto UNSAT
+exact_use UNSAT
+rejection UNSAT
+roles UNSAT
+binding UNSAT
+deadline UNSAT
+event_type UNSAT
+reviewer_only UNSAT
+unique_vote UNSAT
+quorum UNSAT
+finality UNSAT
+malformed UNSAT
+ranges UNSAT
+history_step UNSAT
+prior_votes UNSAT
+source_equals_mir UNSAT
+team replay passed
+limits replay passed
+Detected finality closed != 0 => closed == 3
+Detected prior_votes closed != 0 => closed == 2
+Detected malformed a > 1 || => [removed]
+Detected malformed b > 1 || => [removed]
+Detected deadline last > now || => [removed]
+Detected deadline now >= expiry => now > expiry
+Detected binding id != request || => [removed]
+Detected binding || target != action => [removed]
+Detected roles author == reviewer_a || => [removed]
+Detected roles author == reviewer_b || => [removed]
+Detected roles || reviewer_a == reviewer_b => [removed]
+Detected quorum actor == author && => [removed]
+Detected prior_votes a == 1 && => [removed]
+Detected prior_votes && b == 1 => [removed]
+Detected reviewer_only actor != reviewer_a && actor != reviewer_b => actor == 0
+Detected unique_vote && a == 0 => [removed]
+Detected unique_vote && b == 0 => [removed]
+Detected history_step (1, b, 0, now, 1) => (1, 1, 0, now, 1)
+Detected history_step (a, b, 2, now, 2) => (a, b, 0, now, 2)
+Detected history_step (a, b, 3, now, 3) => (a, b, 0, now, 3)
+Detected admission if kind == 2 => if kind == 2 && a == 0
+Detected rejection closed, last, 0 => closed, now, 0
+Duplicate ID check passed

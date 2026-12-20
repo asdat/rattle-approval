@@ -1,0 +1,20 @@
+# open key action author reviewer_a reviewer_b start expiry
+open 41 900 10 20 30 100 200
+open 42 900 10 20 30 100 200
+# event key claimed_id claimed_action actor now
+vote 41 41 900 10 101    # self-approval
+vote 41 41 900 30 102    # B first
+vote 41 41 900 30 103    # duplicate
+use  41 41 900 10 104    # too soon
+vote 41 41 900 20 105
+use  41 41 901 10 106    # substituted action
+use  41 42 900 10 106    # wrong request
+use  42 42 900 10 106    # same action, no votes
+use  41 41 900 20 106    # reviewer cannot consume
+use  41 41 900 10 107
+use  41 41 900 10 108    # replay
+vote 42 42 900 20 110
+vote 42 42 900 30 111
+veto 42 42 900 99 112    # outsider
+veto 42 42 900 20 113    # veto after both votes
+use  42 42 900 10 114
