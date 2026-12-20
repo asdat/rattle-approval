@@ -1,0 +1,52 @@
+// Fixed policy for one request. Action identifies immutable tool arguments.
+// State: votes for reviewers A and B, terminal reason, last committed time.
+// Event kinds and accepted statuses: 1 vote, 2 veto, 3 consume. Zero rejects.
+#[total]
+pub fn step(
+    request: u64, action: u64, author: u64, reviewer_a: u64, reviewer_b: u64, expiry: u64,
+    a: u64, b: u64, closed: u64, last: u64,
+    id: u64, target: u64, actor: u64, now: u64, kind: u64,
+) -> (u64, u64, u64, u64, u64)
+    ensures { result.4 ≤ 3 }
+    ensures atomic { result.4 ≡ 0 → (result.0 ≡ a) × (result.1 ≡ b) × (result.2 ≡ closed) × (result.3 ≡ last) }
+    ensures finality { 0 < closed → result.4 ≡ 0 }
+    ensures binding { 0 < result.4 → (id ≡ request) × (target ≡ action) × (0 < request) × (0 < action) × (kind ≡ result.4) }
+    ensures time { 0 < result.4 → (last ≤ now) × (now < expiry) × (result.3 ≡ now) }
+    ensures roles { 0 < result.4 → (0 < author) × (0 < reviewer_a) × (0 < reviewer_b) }
+    ensures distinct { reviewer_a ≡ reviewer_b → result.4 ≡ 0 }
+    ensures separation_a { author ≡ reviewer_a → result.4 ≡ 0 }
+    ensures separation_b { author ≡ reviewer_b → result.4 ≡ 0 }
+    ensures vote { result.4 ≡ 1 → (result.0 + result.1 ≡ a + b + 1) × (result.2 ≡ 0) }
+    ensures vote_a { result.4 ≡ 1 → actor ≡ reviewer_a → (a ≡ 0) × (result.0 ≡ 1) × (result.1 ≡ b) }
+    ensures vote_b { result.4 ≡ 1 → actor ≡ reviewer_b → (b ≡ 0) × (result.1 ≡ 1) × (result.0 ≡ a) }
+    ensures veto { result.4 ≡ 2 → (result.2 ≡ 2) × (result.0 ≡ a) × (result.1 ≡ b) }
+    ensures quorum { result.4 ≡ 3 → (a ≡ 1) × (b ≡ 1) × (actor ≡ author) × (result.2 ≡ 3) }
+    ensures no_self_vote { actor ≡ author → kind ≡ 1 → result.4 ≡ 0 }
+{
+    let reject = (a, b, closed, last, 0);
+    if closed != 0 || a > 1 || b > 1 || last > now || now >= expiry {
+        return reject;
+    }
+    if request == 0 || action == 0 || id != request || target != action {
+        return reject;
+    }
+    if author == 0 || reviewer_a == 0 || reviewer_b == 0 || author == reviewer_a || author == reviewer_b || reviewer_a == reviewer_b {
+        return reject;
+    }
+    if kind == 3 && actor == author && a == 1 && b == 1 {
+        return (a, b, 3, now, 3);
+    }
+    if actor != reviewer_a && actor != reviewer_b {
+        return reject;
+    }
+    if kind == 2 {
+        return (a, b, 2, now, 2);
+    }
+    if kind == 1 && actor == reviewer_a && a == 0 {
+        return (1, b, 0, now, 1);
+    }
+    if kind == 1 && actor == reviewer_b && b == 0 {
+        return (a, 1, 0, now, 1);
+    }
+    reject
+}
